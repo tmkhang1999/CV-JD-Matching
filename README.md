@@ -14,6 +14,16 @@ An intelligent AI-powered system for matching CVs/Resumes to Job Descriptions us
 - **Web Interface**: Static React single-file UI
 - **Production Ready**: Docker support with PostgreSQL + pgvector backend
 
+## Screenshots
+
+| Upload | CVs |
+| --- | --- |
+| ![Upload Files](assets/Upload.png) | ![Uploaded CVs](assets/CVs.png) |
+
+| Matching | Candidate Profile |
+| --- | --- |
+| ![CV-JD Matching](assets/Matchings.png) | ![Candidate Profile](assets/Profile.png) |
+
 ## Quick Start
 
 ### Prerequisites
