@@ -1,18 +1,23 @@
-# CV-JD Matching System
+# CV-JD Matching
 
-An intelligent AI-powered system for matching CVs/Resumes to Job Descriptions using advanced natural language processing and semantic similarity. The system automatically extracts structured information from documents and provides accurate matching with customizable weights and filtering options.
+**CV-JD Matching helps HR shortlist candidates. It ranks CVs against a job description and explains the top ones.**
 
-## Features
+Built by [Khang Tran](https://tmkhang1999.github.io). [Portfolio](https://tmkhang1999.github.io) &middot; [Projects page](https://tmkhang1999.github.io/projects.html)
 
-- **Document Processing**: Upload and extract text from PDF/DOCX files
-- **AI-Powered Extraction**: Structured information extraction using GPT-4o-mini
-- **Semantic Embeddings**: Multi-dimensional vector embeddings with OpenAI text-embedding-3-small
-- **Smart Matching**: Weighted similarity scoring with customizable parameters
-- **Advanced Filtering**: Filter by experience, skills, location, and more
-- **LLM Reranking**: Optional AI-powered result refinement with explanations
-- **REST API**: Complete RESTful API with comprehensive endpoints
-- **Web Interface**: Static React single-file UI
-- **Production Ready**: Docker support with PostgreSQL + pgvector backend
+<img src="assets/Matchings.png" width="100%" alt="The matching screen: CVs ranked against one job description, with scores."/>
+
+**Figure 1.** The matching screen. One job description is ranked against the uploaded CVs.
+
+## Overview
+
+HR teams read many CVs for each job, and the first pass is slow. This tool reads PDF and Word files and turns each CV or job description into structured fields (skills, languages, years of experience, education). It then scores every CV against the job from two sides. Semantic similarity compares the meaning of the texts, and rule checks test the exact requirements, such as a required language level. Recruiters can change the weights and filter by experience, skills or location. An optional language-model step reranks the top candidates and explains each choice in words.
+
+## What it does
+
+1. **Reads documents.** It extracts text from PDF and Word files and builds structured data with GPT-4o-mini.
+2. **Scores with two signals.** It combines embedding similarity (text-embedding-3-small, stored in PostgreSQL with pgvector) with rule checks for languages, required skills, years of experience and education.
+3. **Lets recruiters tune the ranking.** Weights are adjustable, and results can be filtered by experience, skills and location.
+4. **Explains the top results.** An optional reranking step asks the language model to compare the top candidates and give reasons.
 
 ## Screenshots
 
@@ -24,7 +29,20 @@ An intelligent AI-powered system for matching CVs/Resumes to Job Descriptions us
 | --- | --- |
 | ![CV-JD Matching](assets/Matchings.png) | ![Candidate Profile](assets/Profile.png) |
 
-## Quick Start
+## Working flow
+
+<img src="assets/cvjd-flow.svg" width="100%" alt="Animated flow: CVs and a job post, an LLM extracts fields, embeddings in a meaning space (pgvector), keyword and meaning search, rule checks on skills, languages and experience, a weighted score, an optional LLM rerank with a reason, and a top 10 list."/>
+
+**Figure 2.** How a job description is matched to CVs, step by step.
+
+1. **Upload.** Users upload CVs and job descriptions in the web interface or through the API.
+2. **Extraction.** GPT-4o-mini fills a fixed set of fields from each document.
+3. **Normalization.** The fields are cleaned and put in one standard form.
+4. **Embeddings.** Each document gets embeddings for its overall text, its technical skills and its languages.
+5. **Matching.** CVs and job descriptions are scored with the weights and the rule checks.
+6. **Reranking (optional).** The language model refines the top results and explains them.
+
+## Quick start
 
 ### Prerequisites
 - Python 3.11+
@@ -76,15 +94,6 @@ python -m http.server 4173
 docker-compose up --build
 ```
 
-## Working Flow
-
-1. **Upload Documents**: Users upload CVs and JDs via the web interface or API.
-2. **Extraction**: The system extracts structured data using GPT models.
-3. **Normalization**: Data is cleaned and standardized.
-4. **Embedding Generation**: Semantic embeddings are created for matching.
-5. **Matching**: CVs and JDs are matched based on configurable scoring rubrics.
-6. **Reranking**: Results can be refined using LLM-based reranking.
-
 ## API Overview
 
 ### Document Management
@@ -103,19 +112,15 @@ docker-compose up --build
 - `POST /api/v1/match/cv/{id}/jds/rerank` - LLM reranking of JD matches
 - `POST /api/v1/match/jd/{id}/cvs/rerank` - LLM reranking of CV matches
 
-## Tech Stack
+## Tech stack
 
-- **Backend**: FastAPI, SQLAlchemy, PostgreSQL, Pydantic
-- **AI Models**: OpenAI GPT-4o-mini, text-embedding-3-small
-- **Frontend**: React (static single-file)
-- **Deployment**: Docker, Docker Compose
+- **Backend**: FastAPI, SQLAlchemy, PostgreSQL with pgvector, Pydantic
+- **AI models**: OpenAI GPT-4o-mini, text-embedding-3-small
+- **Frontend**: React (static single-file page)
+- **Deployment**: Docker and Docker Compose
 
-## Project Layout
+## Project layout
 
 - `backend/`: FastAPI service
-- `frontend/`: Static React UI
-- `docker-compose.yml`: Runs the entire stack
-
-## Additional Notes
-
-This system is designed for scalability and ease of use, with a focus on accurate and explainable AI-driven matching.
+- `frontend/`: static React UI
+- `docker-compose.yml`: runs the whole stack
