@@ -31,6 +31,10 @@ HR teams read many CVs for each job, and the first pass is slow. This tool reads
 
 ## Working flow
 
+<img src="assets/cvjd-flow.svg" width="100%" alt="Animated flow: CVs and a job post, an LLM extracts fields, embeddings in a meaning space (pgvector), keyword and meaning search, rule checks on skills, languages and experience, a weighted score, an optional LLM rerank with a reason, and a top 10 list."/>
+
+**Figure 2.** How a job description is matched to CVs, step by step.
+
 1. **Upload.** Users upload CVs and job descriptions in the web interface or through the API.
 2. **Extraction.** GPT-4o-mini fills a fixed set of fields from each document.
 3. **Normalization.** The fields are cleaned and put in one standard form.
